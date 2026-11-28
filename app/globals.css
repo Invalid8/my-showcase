@@ -550,6 +550,19 @@ a.chip:hover::after {
   margin-top: 8px;
 }
 
+.tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--text-faint);
+  font:
+    400 11px / 1.5 var(--font-mono),
+    monospace;
+  vertical-align: 1px;
+}
+
 .item-icon {
   display: inline-block;
   width: 18px;

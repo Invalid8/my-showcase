@@ -89,7 +89,7 @@ export const work: WorkEntry[] = [
       "Voice notes to text on your own computer, in searchable sessions with clickable timestamps. Whisper runs locally, nothing is uploaded, and it's free.",
     origin: "mine",
     story:
-      "Half my conversations arrive as WhatsApp voice notes, and I didn't want to send anyone's voice to a server to read them. So I built a desktop app that runs Whisper on your own computer: designed it, wrote the Rust engine, the command line and the site, and set up releases for Linux, macOS and Windows, five weeks from the first commit of the rewrite to 0.3.1.",
+      "Half my conversations arrive as WhatsApp voice notes, and I didn't want anyone's voice on a server. I designed it, wrote the Rust engine, the command line and the site, and shipped it for Linux, macOS and Windows.",
     meta: "2026 · design and engineering · Tauri, Rust, Whisper",
   },
   {
@@ -100,7 +100,7 @@ export const work: WorkEntry[] = [
       "Your router, managed from your phone: live speed, data left, connected devices, reboot and USSD, talking straight to the hardware with no account or server.",
     origin: "mine",
     story:
-      "I built the first version in April, for my own MiFi. In September I went back, audited all 21 screens against the real router, and redrew and rebuilt everything: the mark, the type, a design system, a capability model for routers it has never met, and a website with a lending programme so owners can send in routers to support.",
+      "I built the first version in April for my own MiFi. In September I audited all 21 screens against the real router and rebuilt everything: the mark, the type, a design system and the motion.",
     meta: "2026 · design and engineering · Expo, React Native",
   },
   {
@@ -111,7 +111,7 @@ export const work: WorkEntry[] = [
       "Turn any flyer into a fillable link. Map its fields once, and everyone who fills it downloads their own copy with their name and photo.",
     origin: "mine",
     story:
-      "It started with a ₦500 fee a friend and I didn't want to pay. I built it in four days, launched before it had a landing page, and kept going once people were using it for church announcements and weekend events: bulk fill from a CSV, text that fits its box, a colour sampler, and a Product Hunt launch.",
+      "It started with a ₦500 fee a friend and I didn't want to pay. I built it in four days and kept going once churches and weekend events picked it up: bulk fill from a CSV, and text that fits its box.",
     meta: "2026 · design and engineering · Next.js, Konva",
   },
   {
@@ -122,7 +122,7 @@ export const work: WorkEntry[] = [
       "A screen recorder for the COSMIC desktop: a floating dock above every workspace, full screen or a region you drag out, microphone and system audio mixed, straight to MP4.",
     origin: "mine",
     story:
-      "One executable and no service: a pidfile and Unix signals, so stopping a recording you can't see works the same from Super+Shift+S, a terminal, the panel applet and the tray. It hides itself and counts down so it is never in the video, ignores a second press while it saves so an impatient double-click can't throw the file away, and refuses a region drawn on one display but granted on another rather than crop the wrong pixels.",
+      "A screen recorder for the COSMIC desktop with one executable and no service. Stopping works the same from a shortcut, a terminal, the panel applet and the tray, and it never films itself.",
     meta: "Jul – Nov 2026 · design and engineering · Rust, iced, GStreamer",
     href: "https://github.com/Invalid8/cosmic-recorder",
   },
@@ -134,7 +134,7 @@ export const work: WorkEntry[] = [
       "On-demand delivery for people, stores and couriers. I built its web side: the customer app, the admin, agent and support dashboards, and the chat widget.",
     origin: "client",
     story:
-      "I owned the web frontend: the customer app, the admin, agent and support dashboards, and the chat widget, which I packaged on its own so every app could share it. Most screens are built from a handful of components and hooks I wrote once.",
+      "I owned the web frontend: the customer app, the admin, agent and support dashboards, and a chat widget packaged so every app could share it. Most screens come from a few components I wrote once.",
     meta: "May 2025 – Jun 2026 · frontend · Next.js, TanStack, Socket.IO",
   },
 ];
