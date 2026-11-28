@@ -527,6 +527,12 @@ a.chip:hover::after {
   object-fit: cover;
 }
 
+.chip-icon-repo {
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+}
+
 .stack {
   display: grid;
   gap: 32px;

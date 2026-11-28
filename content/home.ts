@@ -46,6 +46,7 @@ export const toolGroups: ToolGroup[] = [
         href: "https://github.com/Invalid8/better-content",
         icon: "/icons/better-content.png",
       },
+      { name: "goto", href: "https://github.com/Invalid8/goto" },
     ],
   },
   {
