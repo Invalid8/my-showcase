@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dalgoridim.com
 
-## Getting Started
+My personal site. Mostly the tools I wanted to exist, the small details inside them, and the odd write-up.
 
-First, run the development server:
+Live at [dalgoridim.com](https://dalgoridim.com).
+
+## What's on it
+
+| Route | What it is |
+| --- | --- |
+| `/` | Home: who I am and what I'm working on |
+| `/work` | Each product, why it exists and what I did on it, with case studies for VScrybe, Baseband, Fillyr and Waysdrop |
+| `/crafts` | Interaction details written up with the real code and a live demo: the record player that plays my playlist, ASCII scenes, the drawer, the agent cursor, the count-up, the PIN slip, the tab bar and more |
+| `/writing` | Posts, read from the CMS database, with an RSS feed at `/writing/rss.xml` |
+| `/resume` | The résumé as a page, plus `public/resume.pdf` |
+| `/llms.txt` | A plain-text summary of the site for language models |
+
+Home, Work, Crafts and each case study and craft have their own Open Graph card.
+
+## Stack
+
+- Next.js 16 (App Router, React Compiler) on React 19
+- Tailwind CSS 4 and Motion
+- unified, remark and rehype with Shiki for code blocks
+- Postgres via `pg` for the writing feed
+- Biome for linting and formatting
+- Deployed on Vercel
+
+## Running it
 
 ```bash
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Used for |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, the sitemap, robots and OG URLs |
+| `YOUTUBE_API_KEY` | Loading the public playlist the record player plays |
+| `DATABASE_URL` | Read-only connection to the CMS database that holds the writing |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without `DATABASE_URL` the writing falls back to the entries in `utils/constants.ts`.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Starts the dev server |
+| `npm run build` | Builds for production |
+| `npm run lint` | Runs Biome checks |
+| `npm run format` | Formats with Biome |
+| `npm run resume:pdf [url]` | Prints `/resume` to `public/resume.pdf` with headless Chrome (defaults to the local dev server) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The PDF isn't regenerated at build time, so rerun `resume:pdf` after editing `content/resume.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things live
 
-## Deploy on Vercel
+- `content/` holds the words: home, case studies, crafts and résumé
+- `app/` holds the routes, grouped into `(main)`, `(site)` and `(feed)`
+- `components/crafts`, `components/ascii` and `components/shared/MusicPlayer` hold the interactive pieces
+- `components/site` and `components/blocks` hold the layout and content blocks
+- `public/work` and `public/crafts` hold the recorded loops and images
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Branches
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Work happens on `staging`. `master` is what's live.
+
+Built with ♥ by [Daniel Fadamitan](https://dalgoridim.com).
