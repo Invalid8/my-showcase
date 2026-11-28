@@ -1,6 +1,6 @@
 import "server-only";
 
-import { githubLogin, projects } from "@/content/now";
+import { githubLogin, hiddenRepos, projects } from "@/content/now";
 
 export type Day = { date: string; count: number };
 
@@ -181,7 +181,7 @@ export async function getNow(): Promise<Now | null> {
   let latest: Now["latest"] = null;
 
   for (const repo of data.user.repositories.nodes) {
-    if (repo.name === githubLogin) continue;
+    if (hiddenRepos.has(repo.name)) continue;
     const commits = (repo.defaultBranchRef?.target.history.nodes ?? []).filter(
       (commit) => !isNoise(firstLine(commit.message)),
     );

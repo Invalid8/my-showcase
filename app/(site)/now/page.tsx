@@ -91,7 +91,7 @@ export default async function NowPage() {
           Where this comes from
         </h2>
         <p>
-          Every public repo I own, read every ten minutes: what I pushed, what I
+          Every public repo I own except this site's, read every ten minutes: what I pushed, what I
           released and the days I didn't. Client work in private repos never
           shows up here.
         </p>
