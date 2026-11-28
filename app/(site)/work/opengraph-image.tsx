@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { caseStudies } from "@/content/case-studies";
+import { caseStudies } from "@/lib/case-studies";
 import { Ascii, desertLines, OgCard, ogFonts, ogSize } from "@/lib/og";
 
 export const size = ogSize;

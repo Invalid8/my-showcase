@@ -1,4 +1,4 @@
-import type { Block } from "./case-studies";
+import type { Block } from "./types";
 
 export type Craft = {
   slug: string;

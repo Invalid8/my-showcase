@@ -21,7 +21,7 @@ Home, Work, Crafts and each case study and craft have their own Open Graph card.
 
 - Next.js 16 (App Router, React Compiler) on React 19
 - Tailwind CSS 4 and Motion
-- unified, remark and rehype with Shiki for code blocks
+- MDX for the case studies, and unified, remark and rehype with Shiki for the writing
 - Postgres via `pg` for the writing feed
 - Biome for linting and formatting
 - Deployed on Vercel
@@ -58,7 +58,8 @@ The PDF isn't regenerated at build time, so rerun `resume:pdf` after editing `co
 
 ## Where things live
 
-- `content/` holds the words: home, case studies, crafts and résumé
+- `content/work/*.mdx` holds the case studies: frontmatter for the name, facts and links, then prose with `<Shot>`, `<Loop>`, `<Pair>` and `<Switch>` figures and fenced code (`file=` and `caption=` in the fence, or `terminal` for terminal output)
+- `content/*.ts` holds the rest of the words: home, crafts and résumé
 - `app/` holds the routes, grouped into `(main)`, `(site)` and `(feed)`
 - `components/crafts`, `components/ascii` and `components/shared/MusicPlayer` hold the interactive pieces
 - `components/site` and `components/blocks` hold the layout and content blocks

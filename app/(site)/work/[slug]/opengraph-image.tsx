@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { caseStudies } from "@/content/case-studies";
 import { person } from "@/content/home";
+import { caseStudies } from "@/lib/case-studies";
 import { Ascii, OgFrame, og, ogFonts, ogSize } from "@/lib/og";
 
 export const size = ogSize;

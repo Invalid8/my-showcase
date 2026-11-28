@@ -1,4 +1,4 @@
-import { caseStudies } from "@/content/case-studies";
+import { caseStudies } from "@/lib/case-studies";
 import { contacts, intro, person } from "@/content/home";
 import { getPortfolioFeedItems } from "@/lib/portfolio-data";
 import { absoluteUrl, summarize } from "@/lib/seo";

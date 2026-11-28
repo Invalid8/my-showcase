@@ -1,4 +1,4 @@
-import type { Block } from "@/content/case-studies";
+import type { Block } from "@/content/types";
 import { NumberedList } from "../site/NumberedList";
 import { Section } from "../site/Section";
 import { isExternal, TextLink } from "../site/TextLink";
@@ -7,7 +7,7 @@ import { Loop } from "./Loop";
 import { Switcher } from "./Switcher";
 import { ZoomImage } from "./ZoomImage";
 
-function Figure({
+export function Figure({
   n,
   caption,
   wide,

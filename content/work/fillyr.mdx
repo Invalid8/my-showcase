@@ -1,0 +1,97 @@
+---
+name: Fillyr
+icon: /icons/fillyr.png
+line: Turn any flyer into a fillable link.
+order: 3
+facts:
+  Role: Design and engineering, start to finish
+  Built with: Next.js, tRPC, Drizzle, Konva, Cloudflare R2
+links:
+  fillyr.app: https://fillyr.app
+  The story: /writing/what-actually-happened-when-i-shipped-fillyr
+---
+
+<Shot
+  src="/work/fillyr/editor.png"
+  alt="The Fillyr editor with a youth convention flyer, a circular photo slot and a name field in gold"
+  width={2880}
+  height={1800}
+  caption="The editor, with a photo slot and a name field mapped onto a church convention flyer."
+  wide
+/>
+
+Fillyr started with a ₦500 "face of the week" fee a friend and I didn't want to pay. I built a tool to fill a flyer template instead: two days of progress, then two days fighting Fabric.js, which kept placing images at the edge of the canvas, before I moved the editor to Konva. Then people started using it for church announcements, small business promos and events happening that weekend, so every detail since has served one idea: you shouldn't have to think.
+
+## A colour straight off the flyer
+
+Text you add should look like it was always part of the design, so the colour picker samples the flyer itself. Where the browser has an eyedropper, Fillyr hands over to it. Everywhere else it draws the flyer at full resolution into a hidden canvas and reads the exact pixel under your click, mapped from the scaled preview.
+
+<Loop
+  src="/work/fillyr/sample-v2.mp4"
+  poster="/work/fillyr/sample-v2.jpg"
+  label="The Fillyr editor: sampling gold from the flyer's ring for the name, then centring and bolding it"
+  caption="Sampling the ring's gold for the name, then centring it."
+/>
+
+## Text that fits the box it's given
+
+Names are never the length you designed for. With auto-fit on, a field finds the largest size its text fits at, by binary search between the field's minimum and maximum. Multiline text wraps first and only shrinks once wrapping no longer fits. The same measuring code runs in the editor, on the fill page and in the exported PNG, so what you see while typing is what downloads. The photo you add never leaves your browser.
+
+<Loop
+  src="/work/fillyr/fit-v2.mp4"
+  poster="/work/fillyr/fit-v2.jpg"
+  label="The public fill page: typing a short name, then a long one that shrinks to fit the bar"
+  caption="A short name, then a long one, on the public fill page."
+/>
+
+```ts file=lib/text-fit.ts caption="Excerpt, trimmed with …"
+const fits = (size: number) => {
+  ctx.font = fontSpec(style, size)
+  const lines = wrapText(ctx, text || " ", width)
+  if (lines.length * size * lineHeight > height) return false
+  return lines.every((line) => ctx.measureText(line).width <= width)
+}
+…
+while (lo <= hi) {
+  const mid = (lo + hi) >> 1
+  if (fits(mid)) {
+    best = mid
+    lo = mid + 1
+  } else {
+    hi = mid - 1
+  }
+}
+```
+
+## Placed in the flyer's own pixels
+
+Fields are stored in the flyer's own pixels, not the screen's: the name sits at x 161, y 971 on a 1080 × 1350 design, whatever size the editor happens to be drawn at. Each field remembers the size it was placed against and is projected onto whatever renders it, with its font sizes scaled too. A field dragged partly off the edge clips exactly as it will on the fill page, and one left entirely off is pulled back so it never becomes unreachable. Rotation snaps every 45° within 5°, around the box's centre.
+
+```ts file=lib/field-geometry.ts caption="Excerpt, trimmed with …"
+export function projectField(field: FlyerField, from: Size, to: Size) {
+  const scaleX = to.w / Math.max(from.w, 1)
+  const scaleY = to.h / Math.max(from.h, 1)
+
+  return {
+    ...field,
+    x: field.x * scaleX,
+    y: field.y * scaleY,
+    width: field.width * scaleX,
+    height: field.height * scaleY,
+    …
+  }
+}
+```
+
+## Fifty cards from one CSV
+
+For a class register or fifty vendors, Bulk Fill writes a CSV template whose columns are your field labels, renders one card per row with the same renderer as a single download, and zips them. A row whose photo link won't load fails loudly instead of shipping a card with an empty circle, and the progress also shows in the editor's top bar.
+
+<Loop
+  src="/work/fillyr/bulk-v3.mp4"
+  poster="/work/fillyr/bulk-v3.jpg"
+  label="Bulk Fill: a CSV of six names becomes six previewed cards, then one ZIP"
+  caption="Six names in, six cards previewed, one ZIP out."
+/>
+
+It's free while it finds its shape. [Make a flyer](https://fillyr.app)

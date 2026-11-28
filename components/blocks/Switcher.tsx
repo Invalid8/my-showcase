@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { Img } from "@/content/case-studies";
+import type { Img } from "@/content/types";
 
 export function Switcher({
   items,

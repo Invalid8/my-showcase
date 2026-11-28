@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Blocks } from "@/components/blocks/Blocks";
 import { BackLink } from "@/components/site/BackLink";
 import { TextLink } from "@/components/site/TextLink";
-import { caseStudies } from "@/content/case-studies";
+import { caseStudies, renderCaseStudy } from "@/lib/case-studies";
 import { createPageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -53,27 +52,27 @@ export default async function CaseStudyPage({
         </h1>
         <p className="motto">{study.line}</p>
         <dl className="facts">
-          {study.facts.map((fact) => (
-            <div key={fact.label} className="contents">
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
+          {Object.entries(study.facts).map(([label, value]) => (
+            <div key={label} className="contents">
+              <dt>{label}</dt>
+              <dd>{value}</dd>
             </div>
           ))}
           <dt>Links</dt>
           <dd className="flex flex-wrap gap-x-4">
-            {study.links.map((link) => (
+            {Object.entries(study.links).map(([label, href]) => (
               <TextLink
-                key={link.href}
-                href={link.href}
-                arrow={link.href.startsWith("/") ? "forward" : "external"}
+                key={href}
+                href={href}
+                arrow={href.startsWith("/") ? "forward" : "external"}
               >
-                {link.label}
+                {label}
               </TextLink>
             ))}
           </dd>
         </dl>
       </header>
-      <Blocks blocks={study.blocks} />
+      {await renderCaseStudy(study)}
       <nav aria-label="Next project" className="next-project">
         <span className="faint">Next</span>
         <span>
