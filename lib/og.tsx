@@ -124,11 +124,13 @@ export function OgCard({
   title,
   line,
   accent,
+  band,
 }: {
   label: string;
   title: string;
   line: string;
-  accent: ReactNode;
+  accent?: ReactNode;
+  band?: ReactNode;
 }) {
   return (
     <OgFrame
@@ -136,11 +138,28 @@ export function OgCard({
         <span style={{ fontSize: 22, color: COLORS.muted }}>{person.name}</span>
       }
     >
-      <div
-        style={{ display: "flex", position: "absolute", top: 48, right: 64 }}
-      >
-        {accent}
-      </div>
+      {accent && (
+        <div
+          style={{ display: "flex", position: "absolute", top: 48, right: 64 }}
+        >
+          {accent}
+        </div>
+      )}
+      {band && (
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 0,
+            left: 80,
+            right: 80,
+            height: 330,
+            alignItems: "center",
+          }}
+        >
+          {band}
+        </div>
+      )}
       <span
         style={{
           fontFamily: "Mono",
