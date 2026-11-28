@@ -40,8 +40,9 @@ export function ContributionGraph({ weeks }: { weeks: Day[][] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<{
     day: Day;
-    week: number;
-    row: number;
+    x: number;
+    y: number;
+    align: "start" | "center" | "end";
   } | null>(null);
   const today = weeks.at(-1)?.at(-1)?.date;
 
@@ -72,9 +73,19 @@ export function ContributionGraph({ weeks }: { weeks: Day[][] }) {
           role="img"
           aria-label={`${weeks.flat().filter((day) => day.count > 0).length} active days in the last year`}
           onPointerMove={(event) => {
-            const { w, d } = (event.target as HTMLElement).dataset;
-            if (w === undefined || d === undefined) return;
-            setHover({ day: weeks[+w][+d], week: +w, row: +d });
+            const cell = event.target as HTMLElement;
+            const { w, d } = cell.dataset;
+            const graph = cell.closest(".graph");
+            if (w === undefined || d === undefined || !graph) return;
+            const box = graph.getBoundingClientRect();
+            const rect = cell.getBoundingClientRect();
+            const x = rect.left + rect.width / 2 - box.left;
+            setHover({
+              day: weeks[+w][+d],
+              x,
+              y: rect.top - box.top,
+              align: x < 110 ? "start" : x > box.width - 110 ? "end" : "center",
+            });
           }}
           onPointerLeave={() => setHover(null)}
         >
@@ -91,22 +102,20 @@ export function ContributionGraph({ weeks }: { weeks: Day[][] }) {
               />
             )),
           )}
-          {hover && (
-            <div
-              className="graph-tip"
-              data-flip={hover.week > weeks.length / 2 || undefined}
-              style={{ gridColumn: hover.week + 1, gridRow: hover.row + 1 }}
-            >
-              <span>
-                {long(hover.day.date)} ·{" "}
-                {hover.day.count === 1
-                  ? "1 contribution"
-                  : `${hover.day.count} contributions`}
-              </span>
-            </div>
-          )}
         </div>
       </div>
+      {hover && (
+        <div
+          className="graph-tip"
+          data-align={hover.align}
+          style={{ left: hover.x, top: hover.y }}
+        >
+          {long(hover.day.date)} ·{" "}
+          {hover.day.count === 1
+            ? "1 contribution"
+            : `${hover.day.count} contributions`}
+        </div>
+      )}
     </div>
   );
 }

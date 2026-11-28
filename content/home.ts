@@ -142,7 +142,7 @@ export const work: WorkEntry[] = [
 export const now = [
   "These days I'm shipping VScrybe and Cosmic Editor, and turning better-content into the CMS I'd actually reach for.",
   "I care about the details nobody files a ticket for: a count-up that doesn't jitter, a label that rolls instead of blinking, a receipt that looks like a printer really made it.",
-  "Most of it gets written on Pop!_OS with Hozier, Laufey, Daniel Caesar, far too many acoustic covers and a bit of Fatai Rolling Dollar on repeat.",
+  "Most of it gets written on Pop!_OS with Hozier, Laufey, Daniel Caesar, far too many acoustic covers and a bit of Asake on repeat.",
 ];
 
 export const contacts: Contact[] = [
