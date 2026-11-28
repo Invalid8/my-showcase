@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     "/opengraph-image": ["./assets/fonts/**"],
+    "/now/opengraph-image": ["./assets/fonts/**"],
     "/work/[slug]/opengraph-image": ["./assets/fonts/**", "./public/icons/**"],
   },
   images: {
