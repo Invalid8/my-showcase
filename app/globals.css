@@ -4,12 +4,11 @@
   --background: #f1f0ec;
   --foreground: #171717;
 
-  --accent: #5b920f;
-
-  --accent-deep: #2c3d14;
-  --accent-dim: #3e6a12;
-  --accent-ink: #101800;
-  --accent-mid: #6db122;
+  --accent: #1d4ed8;
+  --accent-deep: #dbe6ff;
+  --accent-dim: #93b4ff;
+  --accent-ink: #ffffff;
+  --accent-mid: #2563eb;
 
   --line: #d7d5cf;
   --line-strong: #b9b7b0;
@@ -72,11 +71,11 @@
     --background: #0e0d0d;
     --foreground: #f2f2f2;
 
-    --accent: #8fe327;
-    --accent-deep: #2c3d14;
-    --accent-dim: #3e6a12;
-    --accent-ink: #101800;
-    --accent-mid: #6db122;
+    --accent: #7ca9ff;
+    --accent-deep: #172554;
+    --accent-dim: #1e3a8a;
+    --accent-ink: #0b1b3f;
+    --accent-mid: #2563eb;
 
     --line: #282828;
     --line-strong: #3c3c3c;
@@ -103,11 +102,11 @@
   --background: #0e0d0d;
   --foreground: #f2f2f2;
 
-  --accent: #8fe327;
-  --accent-deep: #2c3d14;
-  --accent-dim: #3e6a12;
-  --accent-ink: #101800;
-  --accent-mid: #6db122;
+  --accent: #7ca9ff;
+  --accent-deep: #172554;
+  --accent-dim: #1e3a8a;
+  --accent-ink: #0b1b3f;
+  --accent-mid: #2563eb;
 
   --line: #282828;
   --line-strong: #3c3c3c;
@@ -1890,6 +1889,271 @@ button.heart {
 
   .lightbox[open],
   .lightbox::backdrop {
+    animation: none;
+  }
+}
+
+.now-flow > * + * {
+  margin-top: 24px;
+}
+
+.now-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.now-head .section-label {
+  margin-bottom: 0;
+}
+
+.page-head .now-status {
+  display: block;
+  margin-top: 20px;
+}
+
+.now-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  vertical-align: 0.5px;
+}
+
+.now-dot[data-live] {
+  background: var(--accent-mid);
+  animation: now-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes now-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ago {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.ago-label {
+  display: inline-block;
+  animation: ago-roll 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes ago-roll {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.now-year {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.graph {
+  position: relative;
+}
+
+.graph-weekdays {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 21px;
+  display: grid;
+  grid-template-rows: repeat(7, 9px);
+  row-gap: 3px;
+  font:
+    10px / 9px var(--font-jetbrains-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.graph-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.graph-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.graph-months,
+.graph-grid {
+  display: grid;
+  grid-template-columns: repeat(53, 9px);
+  column-gap: 3px;
+  width: max-content;
+}
+
+.graph-months {
+  height: 11px;
+  margin-bottom: 10px;
+  font:
+    10px / 11px var(--font-jetbrains-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.graph-grid {
+  position: relative;
+  grid-template-rows: repeat(7, 9px);
+  row-gap: 3px;
+}
+
+.graph-cell {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--text-primary) 7%, var(--background));
+}
+
+.graph-cell[data-level="1"] {
+  background: color-mix(in oklab, var(--accent-mid) 28%, var(--background));
+}
+
+.graph-cell[data-level="2"] {
+  background: color-mix(in oklab, var(--accent-mid) 48%, var(--background));
+}
+
+.graph-cell[data-level="3"] {
+  background: color-mix(in oklab, var(--accent-mid) 72%, var(--background));
+}
+
+.graph-cell[data-level="4"] {
+  background: var(--accent-mid);
+}
+
+.graph-cell[data-today] {
+  outline: 1px solid var(--text-primary);
+  outline-offset: 0;
+}
+
+.graph-tip {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.graph-tip > span {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.graph-tip[data-flip] > span {
+  left: auto;
+  right: -9px;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  width: 636px;
+  max-width: 100%;
+}
+
+.graph-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.graph-scale .graph-cell:first-of-type {
+  margin-left: 4px;
+}
+
+.graph-scale .graph-cell:last-of-type {
+  margin-right: 4px;
+}
+
+.now-item {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 14px;
+  align-items: start;
+}
+
+.now-item > .chip-icon,
+.now-item > .now-gap {
+  margin-top: 5px;
+}
+
+.now-item-title {
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.site .now-item p + p {
+  margin-top: 4px;
+}
+
+.now-item.quiet .now-item-title {
+  color: var(--text-secondary);
+}
+
+.now-gap {
+  width: 10px;
+  height: 1px;
+  margin: 13px 4px 0;
+  background: var(--text-faint);
+}
+
+.now-lately {
+  display: grid;
+  gap: 48px;
+}
+
+.now-month {
+  position: relative;
+  display: grid;
+  gap: 22px;
+}
+
+.now-month-label {
+  position: absolute;
+  right: calc(100% + 24px);
+  top: 6px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .graph-weekdays {
+    display: none;
+  }
+
+  .now-month-label {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-dot[data-live],
+  .ago-label {
     animation: none;
   }
 }

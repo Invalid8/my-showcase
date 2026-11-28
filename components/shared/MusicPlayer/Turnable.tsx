@@ -184,7 +184,7 @@ function Turnable({
         <div
           className="absolute left-[19.082%] top-[80.388%] aspect-square w-[0.725%] rounded-full transition-colors duration-300"
           style={{
-            backgroundColor: live ? "#8FE327" : "#2C3D14",
+            backgroundColor: live ? "var(--accent)" : "var(--accent-dim)",
             boxShadow: live ? "0 0 6px 1px rgba(143,227,39,0.4)" : "none",
           }}
         />
@@ -230,7 +230,9 @@ function Turnable({
           <div className="flex items-center gap-1.75">
             <span
               className="size-1.25 shrink-0 rounded-full transition-colors duration-300"
-              style={{ backgroundColor: isPlaying ? "#8FE327" : "#3C3C3C" }}
+              style={{
+                backgroundColor: isPlaying ? "var(--accent)" : "#3C3C3C",
+              }}
             />
             <span className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-label">
               {isBuffering ? "Buffering" : isPlaying ? "Now playing" : "Paused"}

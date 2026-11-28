@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HomeAscii } from "@/components/ascii/HomeAscii";
+import { Latest, NowStatus, YearGraph } from "@/components/now/Now";
 import { BrandMention } from "@/components/site/BrandMention";
 import { Footer } from "@/components/site/Footer";
 import { Section } from "@/components/site/Section";
@@ -17,6 +18,7 @@ import {
   toolGroups,
   work,
 } from "@/content/home";
+import { getNow } from "@/lib/now";
 import { getPortfolioFeedItems } from "@/lib/portfolio-data";
 import { absoluteUrl, createPageMetadata, siteConfig } from "@/lib/seo";
 
@@ -59,7 +61,11 @@ const schema = {
 };
 
 export default async function HomePage() {
-  const writing = (await getPortfolioFeedItems()).slice(0, 3);
+  const [feed, nowData] = await Promise.all([
+    getPortfolioFeedItems(),
+    getNow(),
+  ]);
+  const writing = feed.slice(0, 3);
 
   return (
     <div className="home" data-intro="on">
@@ -155,19 +161,32 @@ export default async function HomePage() {
           </Section>
         )}
 
-        <Section id="now" label="Now">
-          {now.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <section
+          id="now"
+          className="section now-flow"
+          aria-labelledby="now-label"
+        >
+          <div className="now-head">
+            <h2 id="now-label" className="section-label">
+              Now
+            </h2>
+            {nowData?.latest && (
+              <NowStatus at={nowData.latest.at} prefix="Pushed" />
+            )}
+          </div>
+          <p>{now[0]}</p>
+          {nowData && <YearGraph now={nowData} />}
+          {nowData?.latest && <Latest latest={nowData.latest} />}
+          <p>{now[2]}</p>
           <p>
-            <TextLink href="/crafts" arrow="forward">
-              Crafts
+            <TextLink href="/now" arrow="forward">
+              Now
             </TextLink>{" "}
             <span className="faint">
-              the record player and other studies, one page each
+              everything I&apos;m on, and what I was on before
             </span>
           </p>
-        </Section>
+        </section>
 
         <Section id="connect" label="Connect">
           <p>Oya, say hi.</p>
