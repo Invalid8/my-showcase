@@ -2089,7 +2089,7 @@ button.heart {
 
 .now-item {
   display: grid;
-  grid-template-columns: 18px 1fr;
+  grid-template-columns: 18px minmax(0, 1fr);
   column-gap: 14px;
   align-items: start;
 }
@@ -2117,6 +2117,38 @@ button.heart {
   height: 1px;
   margin: 13px 4px 0;
   background: var(--text-faint);
+}
+
+.site .now-item .now-photos {
+  margin-top: 14px;
+}
+
+.now-photos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 132px;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.now-photos::-webkit-scrollbar {
+  display: none;
+}
+
+.now-photos .zoom-trigger {
+  scroll-snap-align: start;
+}
+
+.now-photos .zoom-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
 .now-lately {

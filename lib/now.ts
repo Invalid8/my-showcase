@@ -1,6 +1,6 @@
 import "server-only";
 
-import { githubLogin, hiddenRepos, projects } from "@/content/now";
+import { away, githubLogin, hiddenRepos, projects } from "@/content/now";
 
 export type Day = { date: string; count: number };
 
@@ -15,7 +15,8 @@ export type Entry =
       commits: number;
     }
   | { kind: "released"; date: string; project: Project; title: string }
-  | { kind: "quiet"; date: string; from: string; days: number };
+  | { kind: "quiet"; date: string; from: string; days: number }
+  | ({ kind: "away" } & (typeof away)[number]);
 
 export type Now = {
   weeks: Day[][];
@@ -253,8 +254,15 @@ export async function getNow(): Promise<Now | null> {
     });
   }
 
+  for (const outing of away) {
+    if (outing.date >= windowStart) entries.push({ kind: "away", ...outing });
+  }
+
   entries.sort(
-    (a, b) => b.date.localeCompare(a.date) || (a.kind === "released" ? -1 : 1),
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      Number(b.kind === "away") - Number(a.kind === "away") ||
+      (a.kind === "released" ? -1 : 1),
   );
 
   const months: Now["months"] = [];

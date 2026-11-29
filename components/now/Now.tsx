@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { GitHub } from "@/components/Icons";
+import { ZoomImage } from "@/components/blocks/ZoomImage";
+import { Compass, GitHub } from "@/components/Icons";
 import type { Entry, Now, Project } from "@/lib/now";
 import { Ago } from "./Ago";
 import { ContributionGraph } from "./ContributionGraph";
@@ -103,6 +104,33 @@ function EntryRow({ entry }: { entry: Entry }) {
               `${dayMonth(entry.from)} – ${dayMonth(entry.date)}`,
             )}
           </p>
+        </div>
+      </div>
+    );
+  }
+  if (entry.kind === "away") {
+    return (
+      <div className="now-item">
+        <span className="chip-icon chip-icon-repo" aria-hidden="true">
+          <Compass className="size-3" />
+        </span>
+        <div>
+          <p className="now-item-title">{entry.title}</p>
+          <p className="mono-meta">
+            {meta("Away from the keyboard", short(entry.date))}
+          </p>
+          <div className="now-photos">
+            {entry.photos.map((photo) => (
+              <ZoomImage
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                width={960}
+                height={1280}
+                sizes="150px"
+              />
+            ))}
+          </div>
         </div>
       </div>
     );
