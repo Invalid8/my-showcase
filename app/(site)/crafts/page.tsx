@@ -3,7 +3,7 @@ import { NumberedList } from "@/components/site/NumberedList";
 import { PageHead } from "@/components/site/PageHead";
 import { Section } from "@/components/site/Section";
 import { TextLink } from "@/components/site/TextLink";
-import { crafts } from "@/content/crafts";
+import { crafts } from "@/lib/crafts";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({

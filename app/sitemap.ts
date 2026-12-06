@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { crafts } from "@/content/crafts";
 import { caseStudies } from "@/lib/case-studies";
+import { crafts } from "@/lib/crafts";
 import { getPortfolioFeedItems } from "@/lib/portfolio-data";
 import { absoluteUrl } from "@/lib/seo";
 

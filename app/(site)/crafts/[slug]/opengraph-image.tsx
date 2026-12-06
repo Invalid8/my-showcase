@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { LOGO, LOGO_BOX } from "@/components/crafts/pin-slip/job";
-import { craftNumber, crafts } from "@/content/crafts";
 import { TURNTABLE_FRAMES } from "@/lib/ascii/turntable";
+import { craftNumber, crafts } from "@/lib/crafts";
 import { Ascii, OgCard, ogFonts, ogSize } from "@/lib/og";
 
 export const size = ogSize;
@@ -165,7 +165,7 @@ export default async function Image({
 
   return new ImageResponse(
     <OgCard
-      label={`Craft ${craftNumber(craft.slug)}`}
+      label={`Craft ${craftNumber(craft)}`}
       title={craft.title}
       line={craft.line}
       accent={await accent(craft.slug)}

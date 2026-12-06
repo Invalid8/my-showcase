@@ -5,7 +5,6 @@ import { DesertBand } from "@/components/ascii/DesertBand";
 import { MottoDemo } from "@/components/ascii/MottoDemo";
 import { RopeDemo } from "@/components/ascii/RopeDemo";
 import { SpinningTurntable } from "@/components/ascii/SpinningTurntable";
-import { Blocks } from "@/components/blocks/Blocks";
 import { ZoomImage } from "@/components/blocks/ZoomImage";
 import { CopyPill } from "@/components/crafts/CopyPill";
 import { Counter } from "@/components/crafts/Counter";
@@ -15,10 +14,23 @@ import { getPlaylist } from "@/components/shared/MusicPlayer/playlist";
 import { Adjacent } from "@/components/site/Adjacent";
 import { HeartBurst } from "@/components/site/HeartBurst";
 import { PageHead } from "@/components/site/PageHead";
-import { craftNumber, crafts, drawerStates } from "@/content/crafts";
 import { mottos } from "@/content/home";
+import { craftNumber, crafts, renderCraft } from "@/lib/crafts";
 import { createPageMetadata } from "@/lib/seo";
 import { PLAYLIST_ID, playlist } from "@/utils/constants";
+
+const drawerStates = [
+  {
+    src: "/crafts/drawer/bb-sheet-open.png",
+    caption: "01 waiting for an address",
+  },
+  { src: "/crafts/drawer/bb-sheet-checking.png", caption: "02 checking" },
+  { src: "/crafts/drawer/bb-sheet-failed.png", caption: "03 nothing answered" },
+  {
+    src: "/crafts/drawer/bb-sheet-above-keyboard.png",
+    caption: "04 rides the keyboard",
+  },
+];
 
 export const revalidate = 900;
 
@@ -100,12 +112,12 @@ export default async function CraftPage({
       <PageHead
         back={{ href: "/crafts", label: "Crafts" }}
         title={craft.title}
-        subtitle={`Craft ${craftNumber(slug)} · ${[craft.tags[0], ...craft.tags.slice(1).map((tag) => tag.toLowerCase())].join(", ")}`}
+        subtitle={`Craft ${craftNumber(craft)} · ${[craft.tags[0], ...craft.tags.slice(1).map((tag) => tag.toLowerCase())].join(", ")}`}
         line={craft.line}
       >
         <p className="lede">{craft.intro}</p>
       </PageHead>
-      <Blocks blocks={craft.blocks} demos={demos} />
+      {await renderCraft(craft, demos)}
       <Adjacent
         label="More crafts"
         previous={

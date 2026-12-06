@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { crafts } from "@/content/crafts";
 import { TURNTABLE_FRAMES } from "@/lib/ascii/turntable";
+import { crafts } from "@/lib/crafts";
 import { Ascii, OgCard, ogFonts, ogSize } from "@/lib/og";
 
 export const size = ogSize;
