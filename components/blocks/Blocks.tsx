@@ -3,31 +3,10 @@ import { NumberedList } from "../site/NumberedList";
 import { Section } from "../site/Section";
 import { isExternal, TextLink } from "../site/TextLink";
 import { CopyButton } from "./CopyButton";
+import { Figure } from "./Figure";
 import { Loop } from "./Loop";
 import { Switcher } from "./Switcher";
 import { ZoomImage } from "./ZoomImage";
-
-export function Figure({
-  n,
-  caption,
-  wide,
-  children,
-}: {
-  n: number;
-  caption: string;
-  wide?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <figure className={wide ? "figure bleed" : "figure"}>
-      {children}
-      <figcaption>
-        <span className="mono-meta">Fig. {n}</span>
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
 
 export function Blocks({
   blocks,

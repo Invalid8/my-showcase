@@ -3,8 +3,8 @@ import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import type { Img } from "@/content/types";
 import { Section } from "../site/Section";
 import { isExternal, TextLink } from "../site/TextLink";
-import { Figure } from "./Blocks";
 import { CopyButton } from "./CopyButton";
+import { Figure } from "./Figure";
 import { Loop } from "./Loop";
 import { Switcher } from "./Switcher";
 import { ZoomImage } from "./ZoomImage";
@@ -82,6 +82,21 @@ function Switch({
       <Switcher items={items} />
     </Figure>
   );
+}
+
+export function demoFigure(demos: Record<string, ReactNode>) {
+  return function Demo({
+    id,
+    caption,
+    n,
+    wide,
+  }: Numbered & { id: string; wide?: boolean }) {
+    return (
+      <Figure n={Number(n)} caption={caption} wide={wide}>
+        {demos[id]}
+      </Figure>
+    );
+  };
 }
 
 function Code({
