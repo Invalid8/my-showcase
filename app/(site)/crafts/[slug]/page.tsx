@@ -7,6 +7,7 @@ import { RopeDemo } from "@/components/ascii/RopeDemo";
 import { SpinningTurntable } from "@/components/ascii/SpinningTurntable";
 import { Blocks } from "@/components/blocks/Blocks";
 import { ZoomImage } from "@/components/blocks/ZoomImage";
+import { CopyPill } from "@/components/crafts/CopyPill";
 import { Counter } from "@/components/crafts/Counter";
 import { PinSlip } from "@/components/crafts/PinSlip";
 import MusicPlayer from "@/components/shared/MusicPlayer";
@@ -63,6 +64,7 @@ export default async function CraftPage({
     motto: <MottoDemo lines={mottos} />,
     counter: <Counter />,
     "pin-slip": <PinSlip />,
+    "copy-pill": <CopyPill />,
     drawer: (
       <div className="states">
         {drawerStates.map((state) => (
