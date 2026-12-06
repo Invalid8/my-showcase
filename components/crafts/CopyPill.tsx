@@ -10,42 +10,6 @@ const LABEL_HOLD = 1400;
 const CLASS_HOLD = 1100;
 const GAP = 8;
 
-const VERSIONS = [
-  {
-    note: "Commands only in monospace, the same colour as the sentence, and nothing to click. Anyone who isn't technical can't tell it's something you type.",
-    quote:
-      "we can tell … is a command cause we are technical, a layman might not get",
-  },
-  {
-    note: "A dark chip with a $ for the command, light ones for its options, and a click copies it. A Copied label sits above the chip's centre for 1.4 s. It works, but it's a tooltip.",
-    quote:
-      "suble interaction for the click to copy at the center of that is copy check with copied text at the front slide up and fade outs",
-  },
-  {
-    note: "A ✓ Copied pill rises out of the chip's centre, over it, and fades in 1 s. Nothing wrong yet; I wanted to see it come from behind.",
-    quote: "i need to experiment with the copied toast coming form behind",
-  },
-  {
-    note: "The pill starts hidden behind the chip and slides up out of it. It always comes out of the chip's middle, not where you clicked.",
-    quote:
-      "the toast being centeerd whee the cour is … align center to the cursor tip",
-  },
-  {
-    note: "The pill starts where you clicked. Click again within a second and it doesn't restart: the old flight carries on, high and half faded, and jumps sideways.",
-    quote:
-      "there are times it hangs or starts from the base top of the copied stuff",
-  },
-  {
-    note: "Every click cancels the last animation and starts a new one, so it always restarts. It still starts under the chip, at the pointer, and passes over what you clicked.",
-    quote:
-      "the toast should never start from under the copy … the pill and the clicked part should never meet",
-  },
-  {
-    note: "Shipped. Centred on the pointer, 8 px above the line you clicked, drifting up as it fades. Every click restarts it, and it never touches the command.",
-    quote: "this is far better now",
-  },
-];
-
 const behind = (rise: number) => `translate(-50%, ${rise}%)`;
 const above = (lift: number) =>
   `translate(-50%, calc(-100% - ${GAP + lift}px))`;
@@ -108,8 +72,15 @@ function Check() {
   );
 }
 
-export function CopyPill() {
-  const [version, setVersion] = useState(7);
+export function CopyPill({
+  version,
+  slowable = false,
+  hero = false,
+}: {
+  version: number;
+  slowable?: boolean;
+  hero?: boolean;
+}) {
   const [slow, setSlow] = useState(false);
   const [label, setLabel] = useState("Copied");
   const [said, setSaid] = useState("");
@@ -117,17 +88,6 @@ export function CopyPill() {
   const animation = useRef<Animation | null>(null);
   const timer = useRef(0);
   const rate = slow ? SLOW : 1;
-
-  const reset = () => {
-    animation.current?.cancel();
-    animation.current = null;
-    clearTimeout(timer.current);
-  };
-
-  const choose = (next: number) => {
-    reset();
-    setVersion(next);
-  };
 
   const toggleSlow = () => {
     if (animation.current) animation.current.playbackRate = slow ? 1 : SLOW;
@@ -207,46 +167,15 @@ export function CopyPill() {
 
   return (
     <div
-      className="pill-demo"
+      className={hero ? "pill-demo hero" : "pill-demo"}
       data-version={version}
       style={{ "--rate": rate } as React.CSSProperties}
     >
-      <div className="pill-controls">
-        <fieldset className="switcher-tabs">
-          <legend className="sr-only">Version</legend>
-          {VERSIONS.map((_, index) => {
-            const n = index + 1;
-            return (
-              <button
-                key={n}
-                type="button"
-                className={n === version ? "on" : undefined}
-                aria-pressed={n === version}
-                aria-label={`Version ${n}`}
-                onClick={() => choose(n)}
-              >
-                {n}
-              </button>
-            );
-          })}
-        </fieldset>
-        <button
-          type="button"
-          className="loop-speed"
-          onClick={toggleSlow}
-          aria-pressed={slow}
-          aria-label="Slow motion"
-        >
-          <span className={slow ? undefined : "on"}>1×</span>
-          <span className={slow ? "on" : undefined}>{SLOW}×</span>
-        </button>
-      </div>
       <p className="pill-stage">
         {version === 1 ? (
           <code>{COMMAND}</code>
         ) : (
           <button
-            key={version}
             type="button"
             className="pill-cmd"
             title="Copy command"
@@ -258,26 +187,28 @@ export function CopyPill() {
               {label}
             </span>
           </button>
-        )}{" "}
-        writes subtitles instead of plain text. Use <code>vtt</code> for WebVTT,
-        or <code>json</code> for the language, duration and timed segments.
+        )}
+        {!hero && (
+          <>
+            {" "}
+            writes subtitles instead of plain text. Use <code>vtt</code> for
+            WebVTT, or <code>json</code> for the language, duration and timed
+            segments.
+          </>
+        )}
       </p>
-      <div className="pill-notes">
-        {VERSIONS.map(({ note, quote }, index) => (
-          <div
-            key={quote}
-            className="pill-note"
-            data-on={index + 1 === version || undefined}
-            aria-hidden={index + 1 !== version}
-          >
-            <p>
-              <span className="mono-meta">Version {index + 1}</span>
-              {note}
-            </p>
-            <p className="pill-quote">“{quote}”</p>
-          </div>
-        ))}
-      </div>
+      {slowable && (
+        <button
+          type="button"
+          className="loop-speed"
+          onClick={toggleSlow}
+          aria-pressed={slow}
+          aria-label="Slow motion"
+        >
+          <span className={slow ? undefined : "on"}>1×</span>
+          <span className={slow ? "on" : undefined}>{SLOW}×</span>
+        </button>
+      )}
       <span className="sr-only" aria-live="polite">
         {said}
       </span>

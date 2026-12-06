@@ -64,7 +64,13 @@ export default async function CraftPage({
     motto: <MottoDemo lines={mottos} />,
     counter: <Counter />,
     "pin-slip": <PinSlip />,
-    "copy-pill": <CopyPill />,
+    "copy-pill": <CopyPill version={7} hero />,
+    ...Object.fromEntries(
+      [1, 2, 3, 4, 5, 6, 7].map((version) => [
+        `copy-pill-${version}`,
+        <CopyPill key={version} version={version} slowable={version >= 4} />,
+      ]),
+    ),
     drawer: (
       <div className="states">
         {drawerStates.map((state) => (
