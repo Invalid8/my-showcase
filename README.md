@@ -59,7 +59,8 @@ The PDF isn't regenerated at build time, so rerun `resume:pdf` after editing `co
 ## Where things live
 
 - `content/work/*.mdx` holds the case studies: frontmatter for the name, facts and links, then prose with `<Shot>`, `<Loop>`, `<Pair>` and `<Switch>` figures and fenced code (`file=` and `caption=` in the fence, or `terminal` for terminal output)
-- `content/*.ts` holds the rest of the words: home, crafts and résumé
+- `content/crafts/*.mdx` holds the crafts the same way: frontmatter for the title, blurb, tags, line, intro and `order` (which also sets the craft's number), then prose with `<Demo id="…">` figures for the live pieces, `<Loop>` and fenced code; a new demo's component is registered by id in `app/(site)/crafts/[slug]/page.tsx`
+- `content/*.ts` holds the rest of the words: home, now and résumé
 - `app/` holds the routes, grouped into `(main)`, `(site)` and `(feed)`
 - `components/crafts`, `components/ascii` and `components/shared/MusicPlayer` hold the interactive pieces
 - `components/site` and `components/blocks` hold the layout and content blocks
