@@ -117,6 +117,67 @@ float slot = 1.0 - vPin * 0.22 * exp(-(vUv.y - uCut) * uLength / 0.018);
 vec3 base = back ? vec3(0.9, 0.894, 0.875) * paper.a : paper.rgb;
 vec3 lit = base * diffuse * slot + (back ? 0.0 : gloss + rim) * paper.a;`;
 
+const pillCopyTextCode = `const copyText = async (text, node) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    if (document.execCommand("copy")) {
+      selection.removeAllRanges();
+      return true;
+    }
+    return false;
+  }
+};`;
+
+const pillRiseCode = `const GAP = 8;
+const above = (lift) => \`translate(-50%, calc(-100% - \${GAP + lift}px))\`;
+const RISE = [
+  { opacity: 0, transform: \`\${above(0)} scale(0.96)\` },
+  { opacity: 1, transform: \`\${above(4)} scale(1)\`, offset: 0.2 },
+  { opacity: 1, transform: above(6), offset: 0.75 },
+  { opacity: 0, transform: above(12) },
+];`;
+
+const pillCopyCode = `async copy(event) {
+  const code = this.$el.querySelector("code");
+  const pill = this.$el.querySelector(".cmd-copied");
+  const fromPointer = event.detail > 0;
+  const lines = [...code.getClientRects()];
+  const line = (fromPointer && lines.find((r) => event.clientY >= r.top && event.clientY <= r.bottom)) || lines[0];
+  this.$el.style.setProperty("--x", \`\${fromPointer ? event.clientX : line.left + line.width / 2}px\`);
+  this.$el.style.setProperty("--y", \`\${line.top}px\`);
+  const ok = await copyText(this.$el.dataset.command, code);
+  this.label = ok ? "Copied" : "Press Ctrl+C";
+  this.animation?.cancel();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  this.animation = pill.animate(still ? FADE : RISE, { duration: 1200, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+}`;
+
+const pillCssCode = `.cmd-copied {
+  position: fixed;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 12px/18px var(--sans);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 8px));
+  pointer-events: none;
+}`;
+
 export const drawerStates = [
   {
     src: "/crafts/drawer/bb-sheet-open.png",
@@ -687,6 +748,121 @@ export const crafts: Craft[] = [
         type: "text",
         heading: "Never twice in a row",
         body: "On my home page the line changes on every visit. The index of the last one is kept in local storage and skipped when the next one is picked, so a reload never shows you the same line twice in a row. If storage is blocked, it just picks at random.",
+      },
+    ],
+  },
+  {
+    slug: "copy-pill",
+    title: "Copied, seven tries",
+    blurb:
+      "The Copied pill that answers a click on a command in the VScrybe changelog. It took seven versions in one evening; all seven are here, on the same command.",
+    tags: ["Interaction", "WAAPI"],
+    line: "Feedback that knows where you clicked.",
+    intro:
+      "A small pill that says Copied, and the seven versions it took to get it right.",
+    blocks: [
+      {
+        type: "demo",
+        id: "copy-pill",
+        caption: "Click the command. Then try the other versions.",
+      },
+      {
+        type: "text",
+        heading: "Where it came from",
+        body: "The VScrybe changelog mentions commands like vscrybe transcribe --format srt voice-note.ogg. Set in monospace, the same colour as the sentence around them, they read as commands to me and to anyone who lives in a terminal. Someone who doesn't wouldn't know it's something you type. So full commands became dark chips with a $ in front, options like --prompt became light ones, and because someone who reads a command usually wants to run it, clicking one copies it. Then came the part that took the evening: the little pill that answers the click.",
+      },
+      {
+        type: "text",
+        heading: "A label, then a pill",
+        body: "The first answer was a Copied label above the middle of the chip. It appeared, stayed 1.4 seconds and went. It worked, but it was a tooltip, not an answer to a click.",
+      },
+      {
+        type: "quote",
+        text: "suble interaction for the click to copy at the center of that is copy check with copied text at the front slide up and fade outs",
+        source: "Daniel, while building it, 6 Dec 2026",
+      },
+      {
+        type: "text",
+        body: "So the third version is a pill with a check that rises out of the chip's centre, over it, and fades in a second. Watching it rise over the command, I wanted to see it come out from behind instead.",
+      },
+      {
+        type: "quote",
+        text: "i need to experiment with the copied toast coming form behind",
+        source: "Daniel, while building it, 6 Dec 2026",
+      },
+      {
+        type: "text",
+        heading: "Where you clicked",
+        body: "The fourth puts the pill behind the chip, with isolation: isolate on the button, the chip at z-index 1 and the pill at 0, and slides it up out of it. It looked right, but a command chip is long, and the pill always came out of its middle, nowhere near the pointer.",
+      },
+      {
+        type: "quote",
+        text: "the toast being centeerd whee the cour is … align center to the cursor tip",
+        source: "Daniel, while building it, 6 Dec 2026",
+      },
+      {
+        type: "text",
+        heading: "Every click restarts",
+        body: "The fifth places the pill with position: fixed at the click point. It broke when I clicked twice. Removing a class and adding it back before the browser recalculates styles doesn't restart a CSS animation, so the old flight carried on while the pill moved to the new click. Measured 30 ms after a second click, the pill was already high and half faded. Try it in slow motion.",
+      },
+      {
+        type: "quote",
+        text: "there are times it hangs or starts from the base top of the copied stuff",
+        source: "Daniel, while building it, 6 Dec 2026",
+      },
+      {
+        type: "text",
+        heading: "Never under what you clicked",
+        body: "The sixth drops the class for element.animate() and cancels the last animation on every click, so each click starts from the first frame. That fixed the restart. What was left: the pill started at the pointer, which is on the chip, so it began under the command and travelled over it.",
+      },
+      {
+        type: "quote",
+        text: "the toast should never start from under the copy … the pill and the clicked part should never meet",
+        source: "Daniel, while building it, 6 Dec 2026",
+      },
+      {
+        type: "text",
+        heading: "Above the line",
+        body: "The seventh is what shipped. The pill is centred on the pointer and anchored to the top of the line you clicked, 8 px above it. It fades in while it drifts up 4 px, holds, then drifts to 12 px and fades out, 1.2 seconds in all. I measured the gap in Chrome and Firefox and it never went under 8 px.",
+      },
+      {
+        type: "quote",
+        text: "this is far better now",
+        source: "Daniel, while building it, 6 Dec 2026",
+      },
+      {
+        type: "code",
+        file: "site/assets/site.js",
+        lang: "js",
+        code: pillRiseCode,
+        caption:
+          "Every lift is counted from 8 px above the line, so the pill never comes closer.",
+      },
+      {
+        type: "code",
+        file: "site/assets/site.js",
+        lang: "js",
+        code: pillCopyCode,
+        caption:
+          "Excerpt. The copy method on each command button, an Alpine component.",
+      },
+      {
+        type: "code",
+        file: "site/assets/site.css",
+        lang: "css",
+        code: pillCssCode,
+      },
+      {
+        type: "text",
+        heading: "Small things",
+        body: "A few small things keep it honest. Every click cancels the running animation and starts a new one, so a fast second click answers from where you clicked, not from where the last one was. A long command wraps, so the pill is anchored to the line under the pointer, found among the code element's client rects, not to the top of the whole chip. Enter on a focused command has no pointer, so the pill sits over the middle of its first line. Copying failed in my Firefox while Chrome worked, so it tries the clipboard API, falls back to selecting the text and copying it the old way, and if both are refused it leaves the command selected and says Press Ctrl+C, so a click never does nothing. And for anyone who prefers reduced motion, the pill fades in and out in place.",
+      },
+      {
+        type: "code",
+        file: "site/assets/site.js",
+        lang: "js",
+        code: pillCopyTextCode,
+        caption: "Clipboard first, then the old way, then Press Ctrl+C.",
       },
     ],
   },

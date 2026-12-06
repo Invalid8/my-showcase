@@ -69,6 +69,56 @@ function OgSlip() {
   );
 }
 
+function OgCopied() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 14,
+      }}
+    >
+      <span
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          marginLeft: 120,
+          padding: "5px 16px 5px 12px",
+          borderRadius: 999,
+          background: "#f2f2f2",
+          color: "#0e0d0d",
+          fontSize: 20,
+        }}
+      >
+        <svg aria-hidden="true" width={20} height={20} viewBox="0 0 256 256">
+          <path
+            fill="#0e0d0d"
+            d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"
+          />
+        </svg>
+        Copied
+      </span>
+      <span
+        style={{
+          display: "flex",
+          padding: "6px 14px",
+          border: "1px solid rgba(255,255,255,0.14)",
+          borderRadius: 10,
+          background: "#1c1c1d",
+          color: "#ececec",
+          fontFamily: "Mono",
+          fontSize: 24,
+        }}
+      >
+        <span style={{ color: "#8a8a8e", marginRight: 14 }}>$</span>
+        vscrybe transcribe --format srt
+      </span>
+    </div>
+  );
+}
+
 async function accent(slug: string) {
   switch (slug) {
     case "drawer":
@@ -94,6 +144,8 @@ async function accent(slug: string) {
       return <span style={{ fontSize: 120, color: "#e5484d" }}>♥</span>;
     case "pin-slip":
       return <OgSlip />;
+    case "copy-pill":
+      return <OgCopied />;
     case "count-up":
       return <Ascii lines={["01284"]} size={88} />;
     case "motto":
